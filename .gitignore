@@ -1,0 +1,9 @@
+obj/
+lib/
+alire/
+tests/obj/
+tests/bin/
+tests/third-party/obj/
+tests/third-party/bin/
+*.ali
+config/

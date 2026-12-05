@@ -1,0 +1,16 @@
+with "../sparkfido2.gpr";
+
+project Tests is
+   for Source_Dirs use (".");
+   for Object_Dir use "obj";
+   for Exec_Dir use "bin";
+   for Create_Missing_Dirs use "True";
+   for Main use
+     ("test_cbor.adb",
+      "test_ctaphid.adb",
+      "test_auth_ssh.adb",
+      "test_ctap2_mock.adb");
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa", "-gnatwJ", "-O1", "-fno-tree-vrp", "-gnata");
+   end Compiler;
+end Tests;

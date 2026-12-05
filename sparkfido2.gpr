@@ -1,0 +1,17 @@
+library project SparkFIDO2 is
+   for Library_Name use "sparkfido2";
+   for Library_Kind use "static";
+   for Source_Dirs use ("src");
+   for Object_Dir use "obj";
+   for Library_Dir use "lib";
+   for Create_Missing_Dirs use "True";
+   package Compiler is
+      --  -fno-tree-vrp: GCC's value-range propagation miscompiles code of this
+      --  kind in GNAT 15.2 and 16.1 (matching SparkPIV / SPARKNaCl).
+      for Default_Switches ("Ada") use
+        ("-gnat2022", "-gnatwa", "-gnatwJ", "-gnatyyM120", "-O2", "-fno-tree-vrp", "-gnatn", "-gnata");
+   end Compiler;
+   package Prove is
+      for Proof_Switches ("Ada") use ("--level=2", "--prover=z3,cvc5");
+   end Prove;
+end SparkFIDO2;
